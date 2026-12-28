@@ -1,5 +1,13 @@
 name: Build and Push Docker Image
 
+# ============================================================
+# 镜像名配置：改镜像名/标签只需要修改下面三个变量
+# 最终镜像地址：ghcr.io/<github用户名小写>/<IMAGE_NAME>:<IMAGE_TAG>
+# ============================================================
+env:
+  IMAGE_NAME: nodejs        # 镜像名（只用小写字母、数字、. _ -）
+  IMAGE_TAG: latest         # 主标签
+  IMAGE_TAG_EXTRA: latestz  # 额外标签（不需要可删除对应行）
 on:
   push:
     branches: [ main ]
@@ -27,6 +35,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
+      - name: Resolve image owner (lowercase)
+        id: image
+        run: echo "owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
 
@@ -48,7 +60,8 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           platforms: linux/amd64,linux/arm64
           tags: |
-            ghcr.io/${{ github.repository_owner }}/nodejs:latest
+            ghcr.io/${{ steps.image.outputs.owner }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+            ghcr.io/${{ steps.image.outputs.owner }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG_EXTRA }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.description=HTTP Server
