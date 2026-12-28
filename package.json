@@ -1,0 +1,20 @@
+{
+  "name": "nodejs-argo",
+  "version": "1.0.0",
+  "description": "Argo tunnel proxy deploy tool for PaaS platforms",
+  "main": "index.js",
+  "author": "",
+  "repository": "",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
