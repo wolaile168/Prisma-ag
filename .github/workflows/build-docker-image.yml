@@ -5,7 +5,7 @@ name: Build and Push Docker Image
 # 最终镜像地址：ghcr.io/<github用户名小写>/<IMAGE_NAME>:<IMAGE_TAG>
 # ============================================================
 env:
-  IMAGE_NAME: Prisma       # 镜像名（只用小写字母、数字、. _ -）
+  IMAGE_NAME: prisma       # 镜像名（只用小写字母、数字、. _ -）
   IMAGE_TAG: latest         # 主标签
   IMAGE_TAG_EXTRA: latestz  # 额外标签（不需要可删除对应行）
 on:
